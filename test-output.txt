@@ -1,0 +1,407 @@
+
+ RUN  v2.1.9 /Users/issei1213/github/issei1213/bdd-sample
+
+ ✓ src/hooks/useAuth.test.ts > useAuth > 初期状態では未認証
+stderr | src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - ログイン後に認証状態になる
+An update to AuthProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - 初期状態は未認証
+stderr | src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - ログアウト後に未認証状態になる
+An update to AuthProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - ログアウト後に未認証状態になる
+An update to AuthProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - ログイン時に localStorage に保存
+An update to AuthProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - ログアウト時に localStorage から削除
+An update to AuthProvider inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - ログイン後に認証状態になる
+ ✓ src/context/AuthContext.test.tsx > AuthContext > Provider による状態共有を検証 - ログアウト後に未認証状態になる
+ ✓ src/context/AuthContext.test.tsx > AuthContext > Provider 外での使用時のエラーハンドリング
+ ✓ src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - 保存されたセッションを復元する
+ ✓ src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - ログイン時に localStorage に保存
+ ✓ src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - ログアウト時に localStorage から削除
+ ✓ src/context/AuthContext.test.tsx > AuthContext > localStorage との同期 - 無効なユーザーIDの場合は未認証
+ ✓ src/hooks/useAuth.test.ts > useAuth > login 後に認証状態になる
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > フォームを正しくレンダリングする
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > デフォルト値が設定されている場合、フォームに表示される
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > タイトルが空の場合、バリデーションエラーが表示される
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 本文が空の場合、バリデーションエラーが表示される
+ ✓ src/hooks/useAuth.test.ts > useAuth > logout 後に未認証状態になる
+ ✓ src/hooks/useAuth.test.ts > useAuth > localStorage に保存されたセッションを復元する
+ ✓ src/hooks/useAuth.test.ts > useAuth > Provider 外で使用するとエラーをスローする
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > タイトルが100文字を超える場合、バリデーションエラーが表示される
+ ✓ src/components/ArticleCard/ArticleCard.test.tsx > ArticleCard > 記事のタイトルを表示する
+ ✓ src/components/ArticleCard/ArticleCard.test.tsx > ArticleCard > 記事の内容を表示する
+ ✓ src/components/ArticleCard/ArticleCard.test.tsx > ArticleCard > 記事の著者名を表示する
+ ✓ src/components/ArticleCard/ArticleCard.test.tsx > ArticleCard > 記事の日付を表示する
+ × src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 本文が5000文字を超える場合、バリデーションエラーが表示される 5008ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ × src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 正常な入力の場合、onSubmit が呼ばれる 1072ms
+   → expected "spy" to be called with arguments: [ { title: 'テストタイトル', …(1) } ]
+
+Received: 
+
+  1st spy call:
+
+  Array [
+    Object {
+-     "content": "テスト本文",
+-     "title": "テストタイトル",
++     "content": "あテあスあトあ本あ文ああああ",
++     "title": "あテあスあトあタあイあトあルああああ",
++   },
++   SyntheticBaseEvent {
++     "_reactName": "onSubmit",
++     "_targetInst": null,
++     "bubbles": true,
++     "cancelable": true,
++     "currentTarget": null,
++     "defaultPrevented": true,
++     "eventPhase": 3,
++     "isDefaultPrevented": [Function functionThatReturnsTrue],
++     "isPropagationStopped": [Function functionThatReturnsFalse],
++     "isTrusted": true,
++     "nativeEvent": SubmitEvent {
++       "isTrusted": true,
++     },
++     "target": <form
++       class="space-y-6"
++     >
++       <div>
++         <label
++           class="block text-sm font-medium text-gray-700 dark:text-gray-300"
++           for="title"
++         >
++           タイトル
++         </label>
++         <input
++           class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
++           id="title"
++           name="title"
++           placeholder="記事のタイトルを入力"
++           type="text"
++         />
++       </div>
++       <div>
++         <label
++           class="block text-sm font-medium text-gray-700 dark:text-gray-300"
++           for="content"
++         >
++           本文
++         </label>
++         <textarea
++           class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
++           id="content"
++           name="content"
++           placeholder="記事の本文を入力"
++           rows="15"
++         />
++       </div>
++       <div
++         class="flex justify-end space-x-4"
++       >
++         <button
++           class="px-4 py-2 text-sm font-medium text-gray-700 bg-white dark:bg-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
++           type="button"
++         >
++           キャンセル
++         </button>
++         <button
++           class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
++           type="submit"
++         >
++           投稿
++         </button>
++       </div>
++     </form>,
++     "timeStamp": 1766152926065,
++     "type": "submit",
+    },
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-6"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"block text-sm font-medium text-gray-700 dark:text-gray-300"[39m
+            [33mfor[39m=[32m"title"[39m
+          [36m>[39m
+            [0mタイトル[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"[39m
+            [33mid[39m=[32m"title"[39m
+            [33mname[39m=[32m"title"[39m
+            [33mplaceholder[39m=[32m"記事のタイトルを入力"[39m
+            [33mtype[39m=[32m"text"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"block text-sm font-medium text-gray-700 dark:text-gray-300"[39m
+            [33mfor[39m=[32m"content"[39m
+          [36m>[39m
+            [0m本文[0m
+          [36m</label>[39m
+          [36m<textarea[39m
+            [33mclass[39m=[32m"mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"[39m
+            [33mid[39m=[32m"content"[39m
+            [33mname[39m=[32m"content"[39m
+            [33mplaceholder[39m=[32m"記事の本文を入力"[39m
+            [33mrows[39m=[32m"15"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex justify-end space-x-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"px-4 py-2 text-sm font-medium text-gray-700 bg-white dark:bg-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mキャンセル[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0m投稿[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > キャンセルボタンをクリックすると onCancel が呼ばれる
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 送信中はボタンが無効化される
+ ✓ src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > カスタムの送信ラベルが表示される
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 本文が5000文字を超える場合、バリデーションエラーが表示される
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/ArticleForm/ArticleForm.test.tsx > ArticleForm > 正常な入力の場合、onSubmit が呼ばれる
+AssertionError: expected "spy" to be called with arguments: [ { title: 'テストタイトル', …(1) } ]
+
+Received: 
+
+  1st spy call:
+
+  Array [
+    Object {
+-     "content": "テスト本文",
+-     "title": "テストタイトル",
++     "content": "あテあスあトあ本あ文ああああ",
++     "title": "あテあスあトあタあイあトあルああああ",
++   },
++   SyntheticBaseEvent {
++     "_reactName": "onSubmit",
++     "_targetInst": null,
++     "bubbles": true,
++     "cancelable": true,
++     "currentTarget": null,
++     "defaultPrevented": true,
++     "eventPhase": 3,
++     "isDefaultPrevented": [Function functionThatReturnsTrue],
++     "isPropagationStopped": [Function functionThatReturnsFalse],
++     "isTrusted": true,
++     "nativeEvent": SubmitEvent {
++       "isTrusted": true,
++     },
++     "target": <form
++       class="space-y-6"
++     >
++       <div>
++         <label
++           class="block text-sm font-medium text-gray-700 dark:text-gray-300"
++           for="title"
++         >
++           タイトル
++         </label>
++         <input
++           class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
++           id="title"
++           name="title"
++           placeholder="記事のタイトルを入力"
++           type="text"
++         />
++       </div>
++       <div>
++         <label
++           class="block text-sm font-medium text-gray-700 dark:text-gray-300"
++           for="content"
++         >
++           本文
++         </label>
++         <textarea
++           class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
++           id="content"
++           name="content"
++           placeholder="記事の本文を入力"
++           rows="15"
++         />
++       </div>
++       <div
++         class="flex justify-end space-x-4"
++       >
++         <button
++           class="px-4 py-2 text-sm font-medium text-gray-700 bg-white dark:bg-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
++           type="button"
++         >
++           キャンセル
++         </button>
++         <button
++           class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
++           type="submit"
++         >
++           投稿
++         </button>
++       </div>
++     </form>,
++     "timeStamp": 1766152926065,
++     "type": "submit",
+    },
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"space-y-6"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"block text-sm font-medium text-gray-700 dark:text-gray-300"[39m
+            [33mfor[39m=[32m"title"[39m
+          [36m>[39m
+            [0mタイトル[0m
+          [36m</label>[39m
+          [36m<input[39m
+            [33mclass[39m=[32m"mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"[39m
+            [33mid[39m=[32m"title"[39m
+            [33mname[39m=[32m"title"[39m
+            [33mplaceholder[39m=[32m"記事のタイトルを入力"[39m
+            [33mtype[39m=[32m"text"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"block text-sm font-medium text-gray-700 dark:text-gray-300"[39m
+            [33mfor[39m=[32m"content"[39m
+          [36m>[39m
+            [0m本文[0m
+          [36m</label>[39m
+          [36m<textarea[39m
+            [33mclass[39m=[32m"mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"[39m
+            [33mid[39m=[32m"content"[39m
+            [33mname[39m=[32m"content"[39m
+            [33mplaceholder[39m=[32m"記事の本文を入力"[39m
+            [33mrows[39m=[32m"15"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex justify-end space-x-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"px-4 py-2 text-sm font-medium text-gray-700 bg-white dark:bg-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mキャンセル[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0m投稿[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</form>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/components/ArticleForm/ArticleForm.test.tsx:175:28
+    173|     // onSubmit が正しいデータで呼ばれることを確認
+    174|     await waitFor(() => {
+    175|       expect(mockOnSubmit).toHaveBeenCalledWith({
+       |                            ^
+    176|         title: "テストタイトル",
+    177|         content: "テスト本文",
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 25 passed (27)
+   Start at  23:01:59
+   Duration  7.30s (transform 97ms, setup 216ms, collect 2.11s, tests 6.76s, environment 1.25s, prepare 215ms)
+
