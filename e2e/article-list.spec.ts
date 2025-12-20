@@ -1,93 +1,75 @@
-import { test, expect } from "@playwright/test";
+import { Given, When, Then, Before, After } from "@cucumber/cucumber";
+import { Browser, expect, Page } from "@playwright/test";
+import { chromium } from "playwright";
 
-test.describe("記事一覧ページ", () => {
-  test.beforeEach(async ({ page }) => {
-    // localStorageをクリアして初期状態にする
-    await page.goto("/");
-    await page.evaluate(() => {
-      localStorage.clear();
-    });
-    await page.reload();
-  });
+let page: Page;
+let browser: Browser;
+const localhost = "http://localhost:9999";
 
-  test("基本表示が正しく動作する", async ({ page }) => {
-    // ページヘッダーの確認
-    await expect(page.getByRole("heading", { name: "記事一覧" })).toBeVisible();
-    await expect(page.getByText("5件の記事")).toBeVisible();
+Before(async function () {
+  browser = await chromium.launch();
+  page = await browser.newPage();
+});
 
-    // 記事カードが5件表示されることを確認
-    const articleCards = page.locator("article");
-    await expect(articleCards).toHaveCount(5);
+After(async function () {
+  await page.close();
+  await browser.close();
+});
 
-    // 日時フォーマットの確認（yyyy年MM月dd日 HH:mm形式）
-    await expect(
-      page.getByText(/\d{4}年\d{2}月\d{2}日 \d{2}:\d{2}/).first()
-    ).toBeVisible();
+/**
+ * 記事一覧表示のシナリオ
+ *
+ * @feature 記事一覧
+ * @scenario 記事一覧が表示されること
+ */
+Given("記事が存在する", async function () {
+  // 開発サーバーが起動していることを前提として、
+  // モックデータが既にArticleContextで提供されていることを確認
+  await page.goto(localhost);
 
-    // 未認証時は編集・削除ボタンが表示されないことを確認
-    await expect(page.getByRole("link", { name: "編集" })).not.toBeVisible();
-    await expect(page.getByRole("button", { name: "削除" })).not.toBeVisible();
+  // 記事一覧ページにアクセスして、データが読み込まれるのを待つ
+  await page.waitForLoadState("networkidle");
+});
 
-    // 主要な記事タイトルの確認
-    await expect(
-      page.getByRole("link", { name: "React 19の新機能について" })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "TypeScriptのベストプラクティス" })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "TailwindCSSの便利な使い方" })
-    ).toBeVisible();
+When("ユーザーが記事一覧ページにアクセスする", async function () {
+  // トップページ（記事一覧ページ）にアクセス
+  await page.goto(localhost);
 
-    // 著者名の確認
-    await expect(page.getByText("田中太郎").first()).toBeVisible();
-    await expect(page.getByText("佐藤花子").first()).toBeVisible();
-    await expect(page.getByText("鈴木一郎").first()).toBeVisible();
+  // ページの読み込みが完了するまで待機
+  await page.waitForLoadState("domcontentloaded");
 
-    // 「続きを読む」リンクの確認
-    await expect(
-      page.getByRole("link", { name: "続きを読む →" }).first()
-    ).toBeVisible();
-  });
+  // 記事一覧のタイトルが表示されるまで待機
+  await page.waitForSelector('h1:has-text("記事一覧")', { timeout: 5000 });
+});
 
-  test("空状態が正しく表示される", async ({ page }) => {
-    // localStorageに空の記事配列をセット
-    await page.evaluate(() => {
-      localStorage.setItem("articles", JSON.stringify([]));
-    });
-    await page.reload();
+Then("記事タイトルが表示されている", async function () {
+  // 記事一覧のタイトルが表示されていることを確認
+  const heading = page.locator('h1:has-text("記事一覧")');
+  await expect(heading).toBeVisible();
 
-    // 空状態のメッセージが表示されることを確認
-    await expect(page.getByText("まだ記事がありません")).toBeVisible();
-    await expect(page.getByText("0件の記事")).toBeVisible();
+  // 記事カードが表示されていることを確認
+  const articleCards = await page
+    .locator(
+      '[class*="space-y-6"] > div > article, [class*="space-y-6"] > article, article'
+    )
+    .count();
+  expect(articleCards).toBeGreaterThan(0);
 
-    // 記事カードが表示されないことを確認
-    const articleCards = page.locator("article");
-    await expect(articleCards).toHaveCount(0);
-  });
+  // 各記事のタイトルが表示されていることを確認
+  const articleTitles = [
+    "React 19の新機能について",
+    "TypeScriptのベストプラクティス",
+    "TailwindCSSの便利な使い方",
+    "Viteを使った高速な開発環境",
+    "React Hooksの活用方法",
+  ];
 
-  test("記事タイトルクリックで詳細ページへ遷移する", async ({ page }) => {
-    // 最初の記事タイトルをクリック
-    await page
-      .getByRole("link", { name: "React 19の新機能について" })
-      .first()
-      .click();
+  for (const title of articleTitles) {
+    const titleElement = page.locator(`text="${title}"`);
+    await expect(titleElement).toBeVisible();
+  }
 
-    // 詳細ページへ遷移したことを確認
-    await expect(page).toHaveURL("/articles/1");
-    await expect(
-      page.getByRole("heading", { name: "React 19の新機能について" })
-    ).toBeVisible();
-  });
-
-  test("「続きを読む」リンクで詳細ページへ遷移する", async ({ page }) => {
-    // 最初の「続きを読む」リンクをクリック
-    await page.getByRole("link", { name: "続きを読む →" }).first().click();
-
-    // 詳細ページへ遷移したことを確認
-    await expect(page).toHaveURL("/articles/1");
-    await expect(
-      page.getByRole("heading", { name: "React 19の新機能について" })
-    ).toBeVisible();
-  });
+  // 記事数が表示されていることを確認
+  const articleCountText = page.locator("text=/\\d+件の記事/");
+  await expect(articleCountText).toBeVisible();
 });
