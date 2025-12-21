@@ -11,8 +11,7 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
-    "dev:e2e": "vite --port 9999",
-    "test:e2e": "start-server-and-test dev:e2e http://localhost:9999 'npx cucumber-js'"
+    "test:e2e": "start-server-and-test 'vite --port 9999' http://localhost:9999 'npx cucumber-js'"
   },
   "dependencies": {
     "@cucumber/cucumber": "^12.4.0",

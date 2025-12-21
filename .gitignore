@@ -29,5 +29,5 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-/e2e/reports/custom-report.html
-/e2e/reports/custom-report.json
+/e2e/reports/cucumber-report.html
+/e2e/reports/cucumber-report.json
