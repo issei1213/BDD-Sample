@@ -1,6 +1,6 @@
 import { Given, When, Then } from "@cucumber/cucumber";
 import { expect } from "@playwright/test";
-import { type CustomWorld } from "../supports/world";
+import { type CustomWorld } from "../../supports/world";
 
 /**
  * 記事一覧表示のシナリオ
